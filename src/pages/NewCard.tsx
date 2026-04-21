@@ -1,6 +1,9 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useCards } from '@/hooks/useCards'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
 
 const COLORS = [
   '#26215C', '#1D9E75', '#D85A30', '#534AB7',
@@ -34,130 +37,108 @@ export default function NewCard() {
   return (
     <main className="max-w-md mx-auto px-4 py-6">
       <div className="flex items-center gap-3 mb-6">
-        <button onClick={() => navigate(-1)} className="text-gray-400 hover:text-gray-700">
+        <Button variant="ghost" size="sm" onClick={() => navigate(-1)}>
           ‹ Volver
-        </button>
-        <h1 className="text-xl font-medium text-gray-900">Nueva tarjeta</h1>
+        </Button>
+        <h1 className="text-xl font-medium">Nueva tarjeta</h1>
       </div>
 
       <div className="flex flex-col gap-4">
 
         {/* Nombre */}
-        <div>
-          <label className="text-xs text-gray-400 uppercase tracking-widest block mb-1">
-            Nombre
-          </label>
-          <input
-            type="text"
+        <div className="space-y-1.5">
+          <Label htmlFor="name">Nombre</Label>
+          <Input
+            id="name"
             placeholder="ej. Bancolombia Visa"
             value={form.name}
             onChange={(e) => field('name', e.target.value)}
-            className="w-full bg-white border border-gray-100 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand-400"
           />
         </div>
 
         {/* Banco */}
-        <div>
-          <label className="text-xs text-gray-400 uppercase tracking-widest block mb-1">
-            Banco
-          </label>
-          <input
-            type="text"
+        <div className="space-y-1.5">
+          <Label htmlFor="bank">Banco</Label>
+          <Input
+            id="bank"
             placeholder="ej. Bancolombia"
             value={form.bank}
             onChange={(e) => field('bank', e.target.value)}
-            className="w-full bg-white border border-gray-100 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand-400"
           />
         </div>
 
         {/* Últimos dígitos */}
-        <div>
-          <label className="text-xs text-gray-400 uppercase tracking-widest block mb-1">
-            Últimos 4 dígitos
-          </label>
-          <input
-            type="text"
+        <div className="space-y-1.5">
+          <Label htmlFor="last-digits">Últimos 4 dígitos</Label>
+          <Input
+            id="last-digits"
             maxLength={4}
             placeholder="1234"
             value={form.lastFourDigits}
             onChange={(e) => field('lastFourDigits', e.target.value.replace(/\D/g, ''))}
-            className="w-full bg-white border border-gray-100 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand-400"
           />
         </div>
 
         {/* Día de corte */}
-        <div>
-          <label className="text-xs text-gray-400 uppercase tracking-widest block mb-1">
-            Día de corte
-          </label>
-          <input
+        <div className="space-y-1.5">
+          <Label htmlFor="cutoff-day">Día de corte</Label>
+          <Input
+            id="cutoff-day"
             type="number"
             min={1}
             max={31}
             value={form.cutOffDay}
             onChange={(e) => field('cutOffDay', Number(e.target.value))}
-            className="w-full bg-white border border-gray-100 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand-400"
           />
         </div>
 
         {/* Tipo de pago */}
-        <div>
-          <label className="text-xs text-gray-400 uppercase tracking-widest block mb-2">
-            Tipo de pago
-          </label>
+        <div className="space-y-2">
+          <Label>Tipo de pago</Label>
           <div className="flex gap-2">
             {(['fixed-day', 'days-after-cutoff'] as const).map((type) => (
-              <button
+              <Button
                 key={type}
+                variant={form.paymentType === type ? 'default' : 'outline'}
+                className="flex-1"
                 onClick={() => field('paymentType', type)}
-                className={`flex-1 py-2.5 rounded-xl text-sm border transition-colors ${
-                  form.paymentType === type
-                    ? 'border-brand-400 bg-brand-50 text-brand-800 font-medium'
-                    : 'border-gray-100 bg-white text-gray-500'
-                }`}
               >
                 {type === 'fixed-day' ? 'Día fijo' : 'Días después del corte'}
-              </button>
+              </Button>
             ))}
           </div>
         </div>
 
         {/* Configuración según tipo */}
         {form.paymentType === 'fixed-day' ? (
-          <div>
-            <label className="text-xs text-gray-400 uppercase tracking-widest block mb-1">
-              Día fijo de pago
-            </label>
-            <input
+          <div className="space-y-1.5">
+            <Label htmlFor="fixed-day">Día fijo de pago</Label>
+            <Input
+              id="fixed-day"
               type="number"
               min={1}
               max={31}
               value={form.fixedPaymentDay}
               onChange={(e) => field('fixedPaymentDay', Number(e.target.value))}
-              className="w-full bg-white border border-gray-100 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand-400"
             />
           </div>
         ) : (
-          <div>
-            <label className="text-xs text-gray-400 uppercase tracking-widest block mb-1">
-              Días después del corte
-            </label>
-            <input
+          <div className="space-y-1.5">
+            <Label htmlFor="days-after">Días después del corte</Label>
+            <Input
+              id="days-after"
               type="number"
               min={1}
               max={60}
               value={form.daysAfterCutOff}
               onChange={(e) => field('daysAfterCutOff', Number(e.target.value))}
-              className="w-full bg-white border border-gray-100 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand-400"
             />
           </div>
         )}
 
         {/* Color */}
-        <div>
-          <label className="text-xs text-gray-400 uppercase tracking-widest block mb-2">
-            Color
-          </label>
+        <div className="space-y-2">
+          <Label>Color</Label>
           <div className="flex gap-2 flex-wrap">
             {COLORS.map((c) => (
               <button
@@ -176,14 +157,15 @@ export default function NewCard() {
         </div>
 
         {/* Submit */}
-        <button
+        <Button
           onClick={handleSubmit}
           disabled={!form.name}
-          className="w-full mt-2 py-3.5 rounded-xl font-medium text-sm text-white disabled:opacity-40 transition-opacity"
+          className="w-full mt-2"
+          size="lg"
           style={{ background: form.color }}
         >
           Guardar tarjeta
-        </button>
+        </Button>
 
       </div>
     </main>

@@ -5,3 +5,6 @@ dist
 .DS_Store
 CLAUDE.md
 pnpm-lock.yaml
+skills-lock.json
+.agents
+.claude
