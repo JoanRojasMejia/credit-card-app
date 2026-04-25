@@ -5,11 +5,15 @@ import Calculator from '@/pages/Calculator'
 import Cards from '@/pages/Cards'
 import NewCard from '@/pages/NewCard'
 import Settings from '@/pages/Settings'
+import { useTheme } from '@/hooks/useTheme'
 
 export default function App() {
+  // Inicializa el tema (light/dark/system) al arrancar la app
+  useTheme()
+
   return (
     <BrowserRouter>
-      <div className="min-h-screen bg-gray-50 pb-20">
+      <div className="min-h-screen bg-background text-foreground pb-20">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/calculator" element={<Calculator />} />

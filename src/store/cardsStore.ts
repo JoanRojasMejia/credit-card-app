@@ -1,5 +1,6 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
+import type { CardFranchise, CreditCardType } from '@/components/shared-assets/credit-card/credit-card'
 
 export interface Card {
   id: string
@@ -7,6 +8,9 @@ export interface Card {
   bank: string
   lastFourDigits: string
   color: string
+  style: CreditCardType
+  franchise?: CardFranchise
+  coverImage?: string
   cutOffDay: number
   paymentType: 'fixed-day' | 'days-after-cutoff'
   fixedPaymentDay?: number
